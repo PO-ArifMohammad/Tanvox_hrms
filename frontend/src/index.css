@@ -1,0 +1,93 @@
+/* ============================================================
+   HRM PORTAL — DESIGN TOKENS
+   Direction: "the registry" — administrative ledger aesthetic.
+   Paper tones, stamped status marks, tabular density.
+   Not a SaaS dashboard. A record-keeping instrument.
+   ============================================================ */
+
+:root {
+  /* --- Color: named, paper + ledger-stamp palette --- */
+  --paper: #F7F4EC;
+  --paper-raised: #FCFAF4;
+  --ink: #1C1A16;
+  --ink-soft: #4A463E;
+  --rule: #D8D2C2;
+  --rule-strong: #B9AF96;
+
+  --ledger: #1F4D3D;       /* primary: deep registry green */
+  --ledger-deep: #163A2E;
+  --ledger-tint: #E3EBE6;
+
+  --clay: #A6432B;         /* rejected / overdue / urgent */
+  --clay-tint: #F3E2DC;
+
+  --ochre: #B8902E;        /* pending / in-review */
+  --ochre-tint: #F3E9D2;
+
+  --slate: #5B6B6E;        /* secondary / informational */
+  --slate-tint: #E6EBEA;
+
+  --approved: #3D7A5C;
+  --approved-tint: #E1ECE4;
+
+  /* --- Type --- */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+  --font-body: 'Inter', -apple-system, sans-serif;
+
+  /* --- Layout --- */
+  --rail-width: 248px;
+  --header-height: 64px;
+  --radius: 3px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+a { color: inherit; text-decoration: none; }
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+::selection {
+  background: var(--ledger);
+  color: var(--paper);
+}
+
+/* Visible keyboard focus, always */
+:focus-visible {
+  outline: 2px solid var(--ledger);
+  outline-offset: 2px;
+}
+
+/* Scrollbar — keep it quiet */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--rule-strong); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: var(--slate); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

@@ -1,0 +1,211 @@
+.sidebar {
+  width: var(--rail-width);
+  flex-shrink: 0;
+  height: 100vh;
+  background: var(--ledger-deep);
+  color: var(--paper);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 16px;
+  position: sticky;
+  top: 0;
+}
+
+.sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 6px 20px;
+}
+
+.sidebar__brand-mark {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid rgba(247, 244, 236, 0.55);
+  border-radius: var(--radius);
+  flex-shrink: 0;
+}
+
+.sidebar__brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.sidebar__brand-text strong {
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 600;
+}
+
+.sidebar__brand-text span {
+  font-size: 11px;
+  color: rgba(247, 244, 236, 0.55);
+}
+
+/* --- Signature element: the punched ID card --- */
+.id-card {
+  background: var(--paper-raised);
+  color: var(--ink);
+  border-radius: 4px;
+  padding: 14px 14px 10px;
+  margin-bottom: 22px;
+  position: relative;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.18), 0 6px 14px rgba(0,0,0,0.22);
+}
+
+.id-card__top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.id-card__photo {
+  width: 38px;
+  height: 38px;
+  border-radius: 3px;
+  background: var(--ledger-tint);
+  color: var(--ledger-deep);
+  border: 1px solid var(--ledger);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.id-card__meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.id-card__name {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.id-card__designation {
+  font-size: 10.5px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.id-card__perforation {
+  height: 0;
+  border-top: 1.5px dashed var(--rule-strong);
+  margin: 10px -14px;
+}
+
+.id-card__role {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.id-card__role-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 9.5px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+
+.id-card__role-value {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ledger-deep);
+}
+
+.id-card__id {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0;
+  color: var(--ink-soft);
+}
+
+.sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.sidebar__nav-heading {
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(247, 244, 236, 0.4);
+  padding: 0 10px 8px;
+}
+
+.sidebar__link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: var(--radius);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: rgba(247, 244, 236, 0.78);
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.sidebar__link:hover {
+  background: rgba(247, 244, 236, 0.08);
+  color: var(--paper);
+}
+
+.sidebar__link.is-active {
+  background: var(--paper);
+  color: var(--ledger-deep);
+  font-weight: 600;
+}
+
+.sidebar__logout {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 1px solid rgba(247, 244, 236, 0.25);
+  color: rgba(247, 244, 236, 0.75);
+  border-radius: var(--radius);
+  padding: 9px 10px;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.sidebar__logout:hover {
+  border-color: rgba(247, 244, 236, 0.5);
+  color: var(--paper);
+}
+
+/* --- Additions: sections, footer, profile link, mobile drawer --- */
+.id-card { display: block; text-decoration: none; transition: transform 0.12s ease; }
+.id-card:hover { transform: rotate(-0.6deg); }
+.sidebar__section { display: flex; flex-direction: column; gap: 2px; margin-bottom: 14px; }
+.sidebar__footer { display: flex; flex-direction: column; gap: 6px; }
+.sidebar__footer .sidebar__logout { margin-top: 0; }
+
+@media (max-width: 880px) {
+  .sidebar { position: fixed; inset: 0 auto 0 0; z-index: 60; height: 100vh; width: 270px; transform: translateX(-100%); transition: transform 0.18s ease; overflow-y: auto; }
+  .sidebar.is-open { transform: none; box-shadow: 0 0 40px rgba(0,0,0,0.35); }
+}

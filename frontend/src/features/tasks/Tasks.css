@@ -1,0 +1,117 @@
+.kanban {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.kanban__col {
+  background: var(--ledger-tint);
+  border-radius: var(--radius);
+  border: 1px solid var(--rule);
+  min-height: 200px;
+}
+
+.kanban__col-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ledger-deep);
+  font-weight: 600;
+  border-bottom: 1.5px solid var(--rule-strong);
+}
+
+.kanban__count {
+  background: var(--paper-raised);
+  border-radius: 10px;
+  padding: 1px 8px;
+  font-size: 11px;
+}
+
+.kanban__col-body {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kanban__empty {
+  font-size: 12px;
+  color: var(--slate);
+  text-align: center;
+  padding: 16px 0;
+}
+
+.task-card {
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.task-card__id {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--slate);
+}
+
+.task-card__title {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.task-card__meta {
+  font-size: 11.5px;
+  color: var(--ink-soft);
+}
+
+.task-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.task-card__due {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--slate);
+}
+
+.task-card__move {
+  margin-top: 2px;
+  font-size: 11.5px;
+  padding: 5px 6px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink-soft);
+}
+
+@media (max-width: 1100px) {
+  .kanban { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .kanban { grid-template-columns: 1fr; }
+}
+
+/* --- Drag & drop additions --- */
+.task-card { cursor: grab; text-align: left; width: 100%; }
+.task-card:active { cursor: grabbing; }
+.task-card.is-dragging { opacity: 0.4; }
+.kanban__col.is-over { outline: 2px dashed var(--ledger); outline-offset: -4px; background: var(--ledger-tint); }
+.kanban__col.is-locked .kanban__col-head::after { content: 'auto'; font-family: var(--font-mono); font-size: 9.5px; color: var(--slate); margin-left: 6px; border: 1px solid var(--rule-strong); border-radius: 2px; padding: 0 4px; }
+.comment { border-left: 2px solid var(--rule-strong); padding: 6px 0 6px 12px; margin-bottom: 10px; }
+.comment__head { font-size: 12px; color: var(--slate); margin-bottom: 2px; }
+.comment__head strong { color: var(--ink); }
+.comment__body { font-size: 13px; white-space: pre-wrap; }
+input[type='range'] { accent-color: var(--ledger); width: 100%; }
